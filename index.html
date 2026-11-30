@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Internship Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Internship Board</h1>
+      <p class="subtitle">Explore open internships across engineering, design, analytics, and security.</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="controls" aria-label="Filter internships">
+      <div class="control-group">
+        <label for="search-input">Search internships</label>
+        <input
+          type="search"
+          id="search-input"
+          name="search"
+          placeholder="Search by role, skill, or location..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="domain-filter">Filter by domain</label>
+        <select id="domain-filter" name="domain">
+          <option value="all">All Domains</option>
+        </select>
+      </div>
+
+      <div class="control-actions">
+        <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+      </div>
+    </section>
+
+    <div id="results-status" class="status-bar" role="status" aria-live="polite">
+      Loading internships...
+    </div>
+
+    <section id="error-state" class="state-box error-box" role="alert" hidden>
+      <h2>Unable to load internships</h2>
+      <p id="error-message">Something went wrong while fetching the internship records.</p>
+      <button type="button" id="retry-btn" class="btn-primary">Try Again</button>
+    </section>
+
+    <section id="empty-state" class="state-box" hidden>
+      <h2>No matching internships found</h2>
+      <p>Try adjusting your search keywords or selecting a different domain.</p>
+      <button type="button" id="clear-empty-btn" class="btn-primary">Clear Filters</button>
+    </section>
+
+    <section aria-label="Internship listings">
+      <div id="internship-grid" class="internship-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Responsive Internship Board &bull; Built with semantic HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <dialog id="detail-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-id" class="badge"></span>
+        <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close details">&times;</button>
+      </div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-meta" class="modal-meta"></p>
+      <div class="modal-section">
+        <h3>Required Skills</h3>
+        <ul id="modal-skills" class="skill-list"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-done-btn" class="btn-primary">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
